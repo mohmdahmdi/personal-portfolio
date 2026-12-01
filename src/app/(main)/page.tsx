@@ -1,101 +1,88 @@
-"use client";
-
-import { Spline } from "../../lib/spline";
-import { TypeAnimation } from "../../lib/typeAnimation";
 import Link from "next/link";
-import localFont from "next/font/local";
-import Image from "next/image";
-import pattern from "../../assets/pngs/Pattern.png";
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { eastSea } from "@/assets/fonts/eastSea";
+import Spline from "@splinetool/react-spline/next";
+import { selected } from "@/content/selected";
+import WorkPoster from "@/components/work/WorkPoster";
+import SkillMarquee from "@/components/work/SkillMarquee";
+import { Reveal, Rise } from "@/components/motion/Motion";
 
-
-const ubuntuBold = localFont({
-  src: "../../assets/fonts/Ubuntu/Ubuntu-Bold.ttf",
-});
+const splineScene = "https://prod.spline.design/GYoWaR-5AP6XM-zO/scene.splinecode";
 
 export default function Home() {
-  const [showSpline, setShowSpline] = useState(false);
-
-  useEffect(() => {
-    async () => {
-      const res = await fetch(
-        "https://prod.spline.design/GYoWaR-5AP6XM-zO/scene.splinecode",
-      );
-      if (res.status === 200) {
-        setShowSpline(true);
-      }
-    };
-  }, []);
   return (
-    <div className="w-[100vw] h-full">
-      <div className="absolute top-[50%] left-[50%] -translate-x-[50%] -translate-y-[50%] sm:translate-x-0 sm:translate-y-0 sm:top-0 sm:left-0 sm:static sm:ml-[15vw] sm:mt-[15vh]">
-        <div>
-          <div className="sm:text-[3rem] translate-y-4 text-center text-[2.5rem] sm:text-left">
-            Hello
+    <div>
+      <section className="mx-auto flex max-w-page flex-col gap-10 px-6 pb-20 pt-16 sm:pt-28 lg:grid lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
+        <div className="max-md:order-2 max-md:text-center">
+          <Rise>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-copper">
+              Just a developer
+            </p>
+          </Rise>
+          <Rise delay={0.08}>
+            <h1 className="mt-5 font-serif text-6xl leading-[0.92] sm:text-8xl">
+              Mohamad
+              <span className="block">Ahmadi</span>
+            </h1>
+          </Rise>
+          <Rise delay={0.16}>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-mist max-md:mx-auto">
+              I build interfaces with React and Next.js, and I keep a Linux machine close.
+            </p>
+          </Rise>
+          <Rise delay={0.24}>
+          <div className="mt-8 flex flex-wrap gap-3 max-md:justify-center">
+            <Link
+              href="/projects"
+              className="inline-flex min-h-11 items-center bg-paper px-5 text-sm text-ink transition-colors hover:bg-copper"
+            >
+              Selected work
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-11 items-center border border-white/20 px-5 text-sm transition-colors hover:border-copper hover:text-copper"
+            >
+              Contact
+            </Link>
           </div>
+          </Rise>
+        </div>
+        <Rise delay={0.2} className="w-full max-w-[380px] max-md:order-1 max-md:mx-auto">
+          <svg className="absolute h-0 w-0" aria-hidden>
+            <filter id="spline-blue" colorInterpolationFilters="sRGB">
+              <feColorMatrix
+                type="matrix"
+                values="0.066 0.222 0.022 0 0  0.117 0.393 0.040 0 0  0.213 0.715 0.072 0 0  0 0 0 1 0"
+              />
+            </filter>
+          </svg>
           <div
-            className={`text-[3rem] text-center sm:text-left sm:text-[5rem] ${ubuntuBold.className}`}
-          >{`I'm Mohamad Ahmadi`}</div>
-        </div>
-        <div className="text-center text-xs sm:text-xl sm:text-left bg-black sm:bg-inherit">
-          <TypeAnimation
-            sequence={[
-              "I'm a programmer.",
-              2000,
-              "I'm a front-end developer.",
-              2000,
-              "I'm a React developer.",
-              2000,
-              "Absolutly i'm a linux fan.",
-              2000,
-            ]}
-            wrapper="div"
-            className={`${eastSea.className}`}
-            speed={30}
-            style={{ fontSize: "2em" }}
-            repeat={Infinity}
-          />
-        </div>
-        <div className="flex justify-between sm:justify-normal z-10">
-          <Link
-            className="border rounded-md px-4 py-3 mt-7 block fjalla hover:bg-slate-300 z-10
-           hover:text-black transition-all ease-in-out duration-500 -translate-y-2 sm:mr-3"
-            href="/about"
+            className="relative mb-6 h-[380px] w-full shrink-0"
+            style={{ filter: "brightness(1.6) contrast(1.3) url(#spline-blue)" }}
           >
-            About me
-          </Link>
-          <Link
-            className="border rounded-md px-4 py-3 mt-7 block fjalla hover:bg-inherit hover:text-slate-300 bg-slate-300
-           text-black transition-all ease-in-out duration-500 -translate-y-2 z-10"
-            href="/contact"
-          >
-            Contact
-          </Link>
-        </div>
-      </div>
-      {showSpline && (
-        <motion.div
-          className="absolute sm:left-[30%] left-0  bottom-[0%] w-[100vw] h-[100vh] sm:scale-75 overflow-clip -z-10"
-          initial={{ x: 700 }}
-          animate={{ x: 0 }}
-          transition={{ delay: 2, duration: 2 }}
-        >
-          <Spline
-            className="absolut -z-10"
-            scene="https://prod.spline.design/GYoWaR-5AP6XM-zO/scene.splinecode"
-          />
-        </motion.div>
-      )}
+            <Spline scene={splineScene} aria-label="3D scene" />
+          </div>
+          <p className="border-l border-copper/70 pl-5 text-sm leading-relaxed text-mist max-md:border-l-0 max-md:pl-0 max-md:text-center">
+            Front-end at Rahtab. Computer Science at the University of Isfahan, from 2022.
+          </p>
+        </Rise>
+      </section>
 
-      <Image
-        src={pattern}
-        alt="pattern"
-        width={0}
-        height={0}
-        className="absolute bottom-0 left-0 -z-20"
-      />
+      <Reveal>
+        <SkillMarquee />
+      </Reveal>
+
+      <section className="mx-auto max-w-page px-6 py-16">
+        <Reveal className="mb-8 flex items-end justify-between gap-4">
+          <h2 className="font-serif text-4xl">Selected work</h2>
+          <Link href="/projects" className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist hover:text-paper">
+            Index
+          </Link>
+        </Reveal>
+        <div className="grid gap-4 md:grid-cols-2">
+          {selected.map((work, index) => (
+            <WorkPoster key={work.slug} work={work} index={index} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

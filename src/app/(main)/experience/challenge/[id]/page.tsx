@@ -1,26 +1,13 @@
-import { blogs } from "@/db/blogs";
-import { renderText } from "@/utils/helpers/renderText";
-import Image from "next/image";
+import Link from "next/link";
 
-const Page = ({ params }: { params: { id: string } }) => {
-  const blog = blogs.find((b) => b.id === Number(params.id));
-  if (!blog) return <h1>Blog not found | 404</h1>;
-
+const Page = () => {
   return (
-    <div className="grid grid-cols-6 h-full">
-      <div className="col-span-5 overflow-scroll pr-5">
-        <h1 className="font-semibold text-2xl my-4">{blog.title}</h1>
-        <p className="text-justify ml-3 bg-neutral-950 p-3 rounded-2xl mb-5">{renderText(blog.description)}</p>
-      </div>
-
-      <div className="col-span-1 relative h-full overflow-clip">
-        <Image
-          src={`/${blog.imageName}`}
-          alt={blog.title}
-          fill
-          className="object-cover blur-md"
-        />
-      </div>
+    <div className="mx-auto max-w-page px-6 py-24">
+      <h1 className="font-serif text-5xl">No write-up for this one.</h1>
+      <p className="mt-4 max-w-md text-mist">The role is on the experience page. This note was never filled in.</p>
+      <Link href="/experience" className="mt-6 inline-flex text-sm underline decoration-copper/70 underline-offset-4">
+        Back to experience
+      </Link>
     </div>
   );
 };

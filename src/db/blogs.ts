@@ -3,47 +3,58 @@ import { Blog } from "@/interfaces/blog";
 export const blogs: Blog[] = [
   {
     id: 1,
-    title: "The adventure of creating this web app!",
-    description:
-      "# Understanding the Future of Web Development\nThe world of web development is evolving at an incredible pace. Just a decade ago, static websites dominated the internet. Today, we build dynamic applications that run partly on users' devices and partly in the cloud. Thanks to frameworks like **Next.js**, **React**, and **Svelte**, creating powerful web experiences has become more streamlined than ever.\n## The Shift to the Edge\nIn recent years, developers have been moving computation closer to users. This approach, often referred to as *edge computing*, reduces latency and improves performance. Imagine your app runs a `fetch()` request to an API — instead of going all the way to a central server, it can now be handled by a node physically near the end user. This evolution is driven by needs for both **speed** and **scalability**. With CDNs turning into programmable layers, the line between backend and frontend is starting to blur.\n## The Developer Experience Revolution\nDeveloper productivity has always been a key factor in technology trends. Tools like **Vite**, **esbuild**, and **Turbopack** have cut down development time dramatically. Running a dev server that used to take 20 seconds can now start in less than one.\nHere’s an example of a typical build configuration using a modern bundler:```jsimport { defineConfig } from 'vite';import react from '@vitejs/plugin-react';export default defineConfig({ plugins: [react()], server: { port: 3000, open: true, }, });```Even simple setup files like this demonstrate how developer tooling has moved toward simplicity and minimalism.\n### Inline code example\nWhen you define a dynamic function such as `handleSubmit()`, it can now interact seamlessly with server actions using the new **React Server Components (RSC)** architecture.\n## Collaboration and Open Source\n\nThe open‑source ecosystem has always been at the heart of web development. Modern engineers rely on community‑driven innovation — from UI frameworks to testing libraries. It’s common to find teams that run weekly syncs on GitHub, discuss under *RFC proposals*, or document workflows with tools like **Storybook**.\nOne interesting pattern is how organizations integrate **AI models** directly into their pipelines. For instance, developers can write an AI prompt inside Markdown:\nGenerate a model that predicts user churn based on engagement metrics.The output of such systems can automatically create new files, documentation, or dashboards.\n## The Human Side of Code\nAt the end of the day, while code runs machines, it’s people who write, read, and maintain it. That’s why **clarity**, **readability**, and **accessibility** remain timeless principles. The next big challenge isn’t just faster builds — it’s making sure every developer, regardless of location or ability, can contribute to the global open web.\nIn conclusion, the web of the future is fast, modular, intelligent, and inclusive. Whether you’re writing your first `console.log('Hello World!')` or orchestrating micro‑frontends across hundreds of repositories, remember: the best code is the one that empowers others to build even more.",
-    author: "mohammad ahmadi",
-    date: new Date(),
-    imageName: "hello.jpg",
+    title: "Datasets, versioned like code",
+    description: `A registry instead of another shared folder
+DataHot is a place to publish a dataset, keep each upload as a version, and collect new rows without emailing a spreadsheet around.
+## What the product actually holds
+A dataset has a license, a schema, and versions stored as Parquet. CSV and JSON uploads are converted. A public form can map onto those columns, and every submission waits in a review queue.
+## What is still unfinished
+Lineage is on the page and not built yet. The portfolio shows the landing, a dataset, and the review queue with labeled sample rows, not a live registry.
+## Why it is worth keeping
+The interesting part is the order of the work: create, version, collect, review. The file is not the product. The decision to publish is.`,
+    author: "Mohamad Ahmadi",
+    date: new Date("2026-03-12"),
   },
   {
     id: 2,
-    title: "The adventure of creating this web app!",
-    description:
-      "bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly.",
-    author: "mohammad ahmadi",
-    date: new Date(),
-    imageName: "2.jpg",
+    title: "A weekend sketch called Janus",
+    description: `Two faces, one folder
+Janus is a small C program that keeps a history of a folder. It is a sketch from a weekend, not a replacement for Git.
+## The commands
+The surface is short: \`init\`, \`add\`, \`commit\`, \`log\`, and \`status\`. A commit writes objects under \`.janus\`, and the commit id is the unix time of that moment.
+## What the page shows
+The case study is a replay of those commands. It is a picture of the idea, not a running binary. I left the rough edges out of the public page on purpose.
+## What I would do next
+A real content hash, a working status, and a history that can move backward. Until then it stays labeled as a sketch.`,
+    author: "Mohamad Ahmadi",
+    date: new Date("2026-02-02"),
   },
   {
     id: 3,
-    title: "The adventure of creating this web app!",
-    description:
-      "bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly.",
-    author: "mohammad ahmadi",
-    date: new Date(),
-    imageName: "hello.jpg",
+    title: "How a book becomes a voice",
+    description: `نوا is a path, not a catalog
+The audiobook platform treats a book and an edition as different things. Listeners ask for a book, the community argues about how it should sound, and a few narrator seats open for that edition.
+## The order of the work
+Demand, direction, casting, selection, production, then listening. Rights have to be cleared before a public edition exists. The player is a night screen: scrub, skip, speed, and sleep.
+## What the portfolio shows
+The home, a book page, and the player, rebuilt with sample copy. The product is not publicly launched, so none of those screens talk to the real API.
+## The part I care about
+A rating belongs to an edition, not to the book. That one distinction keeps the catalog honest.`,
+    author: "Mohamad Ahmadi",
+    date: new Date("2026-01-18"),
   },
   {
     id: 4,
-    title: "The adventure of creating this web app!",
-    description:
-      "bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly.",
-    author: "mohammad ahmadi",
-    date: new Date(),
-    imageName: "hello.jpg",
-  },
-  {
-    id: 5,
-    title: "The adventure of creating this web app!",
-    description:
-      "bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly. bla nabla how to bullshit to peaple and lie to them, and exactly this is what i want. to break their heart and to steel their brains, i know. it looks horrible but trust me this is the best way that you can control someone or sth. again and again i shoud tell to trust no one except familly.",
-    author: "mohammad ahmadi",
-    date: new Date(),
-    imageName: "2.jpg",
+    title: "A bingo table that stays on the server",
+    description: `The room is the product
+bingo_back is a Go game server. Rooms, a timer, called numbers, and two kinds of winner: a full card and a line. Cards are generated on the server.
+## What sits beside it
+A player client and an admin panel live in companion repos. Payments are wired toward Zarinpal, and the socket is how a room stays in sync.
+## What the page is
+A 5 by 5 card you can read, including the center cell, plus the pieces around a room. It is a game server, not a deployed table you can join from this site.
+## A small honesty
+The interesting engineering is the room, not the card graphic. The graphic is only there so the rules are visible.`,
+    author: "Mohamad Ahmadi",
+    date: new Date("2025-11-04"),
   },
 ];

@@ -1,5 +1,12 @@
+import EmptyPanel from "@/components/admin/EmptyPanel";
+
 const ModifyInformation = () => {
-  return <div className="h-[200vh]">hello modify</div>;
-}
- 
+  return (
+    <EmptyPanel
+      title="Information editing is not set up yet."
+      text="Profile fields still live in the site itself."
+    />
+  );
+};
+
 export default ModifyInformation;

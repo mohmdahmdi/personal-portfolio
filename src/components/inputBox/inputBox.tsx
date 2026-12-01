@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 
@@ -14,6 +14,7 @@ const InputBox: React.FC<{ error: any }> = (props) => {
           type="text"
           placeholder=""
           name="username"
+          aria-label="Username"
           className="login-input max-w-full"
         />
         <span className="pointer-events-none">USERNAME</span>
@@ -22,7 +23,8 @@ const InputBox: React.FC<{ error: any }> = (props) => {
         <input
           type={visibility ? "text" : "password"}
           placeholder=""
-          name="password w-full"
+          name="password"
+          aria-label="Password"
           className="login-input !mb-2 max-w-full"
         />
         <span className="pointer-events-none">PASSWORD</span>
@@ -32,17 +34,11 @@ const InputBox: React.FC<{ error: any }> = (props) => {
         >
           {visibility ? <VisibilityOffIcon /> : <VisibilityIcon />}
         </span>
-        <div
-          className={`text-xs mx-1 mb-2 transition-all duration-200 ease-in-out ${
-            props.error ? "text-red-500" : "text-black"
-          }`}
-          aria-live="polite"
-        >
-          Incorrect username or password.
-        </div>
-        <a href="#" className="block text-xs mx-1">
-          Forget password?
-        </a>
+        {props.error ? (
+          <div className="mx-1 mb-2 text-xs text-red-400" aria-live="polite">
+            Incorrect username or password.
+          </div>
+        ) : null}
       </div>
     </div>
   );

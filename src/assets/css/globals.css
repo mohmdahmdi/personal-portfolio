@@ -2,78 +2,163 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  --ink: #07070a;
+  --paper: #f4efe6;
+  --copper: #4f8cff;
+  --mist: #a39b90;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: black;
-  overflow-x: hidden;
-  color: white;
+  background-color: var(--ink);
+  color: var(--paper);
+  min-height: 100vh;
+}
+
+::selection {
+  background: #4f8cff;
+  color: #07070a;
+}
+
+:focus-visible {
+  outline: 2px solid #4f8cff;
+  outline-offset: 3px;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+.marquee-track {
+  animation: marquee 80s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.meter-bar {
+  transform-origin: bottom;
+  animation: meter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes meter {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.page-rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-rise,
+  .marquee-track,
+  .meter-bar {
+    animation: none;
+  }
+
+  .marquee-track {
+    flex-wrap: wrap;
+    width: 100% !important;
+  }
 }
 
 .active {
-  @apply text-slate-200 font-medium border-b-[1px] border-black translate-y-[0.8px];
-}
-
-.active-sort {
-  @apply text-slate-200 font-medium;
+  @apply text-paper border-b border-copper;
 }
 
 .nav-item {
-  @apply px-5 cursor-pointer py-7 transition-all ease-in-out duration-500;
+  @apply px-4 py-3 text-sm tracking-wide text-mist transition-colors duration-300 hover:text-paper;
 }
 
 .nav-item-col {
-  @apply text-neutral-400 text-sm py-4 border-b border-neutral-900 pl-4 
+  @apply border-b border-white/10 px-6 py-5 text-lg text-mist;
 }
+
 .active-col {
-  @apply text-white
+  @apply text-paper;
 }
 
 .sidebar-item {
-  @apply mr-4 my-1 px-2 py-3 cursor-pointer flex items-center text-neutral-400 transition-all
-  ease-in-out duration-300 hover:bg-neutral-950 hover:rounded hover:text-white;
+  @apply mx-3 my-1 flex cursor-pointer items-center rounded-md px-3 py-3 text-mist transition-colors duration-300 hover:bg-white/5 hover:text-paper;
   & span {
     @apply mx-2;
   }
 }
 
-.active-sidebar{
-  @apply text-white !bg-neutral-900 rounded;
+.active-sidebar {
+  @apply bg-white/10 text-paper;
 }
 
 .center {
-  @apply top-[50%] -translate-y-[50%] left-[50%] -translate-x-1/2;
+  @apply left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2;
 }
 
-.login-input{
-  @apply bg-black my-3 p-2 w-[350px] border border-neutral-700 rounded-md text-lg;
-  transition: all ease-in-out 0.3s;
+.login-input {
+  @apply my-3 w-[350px] max-w-full rounded-md border border-white/15 bg-transparent p-3 text-lg text-paper;
+  transition: border-color 0.3s ease;
 }
 
 .login-input + span {
-  @apply absolute left-2 top-[1.38rem] text-neutral-700;
-  transition: all ease-in-out 0.3s;
+  @apply pointer-events-none absolute left-3 top-[1.55rem] text-xs tracking-[0.16em] text-mist;
+  transition: all 0.3s ease;
 }
 
 .login-input:focus + span,
-.login-input:not(:placeholder-shown) + span{
-  @apply absolute left-[0.6rem] top-[.27rem] text-white text-xs bg-black px-1;
+.login-input:not(:placeholder-shown) + span {
+  @apply top-1 bg-ink px-1 text-[10px] text-paper;
 }
 
-/*############scrollbar############*/
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 90%;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1f1f1f;
-  border-radius: 100px;
+  background: #101014;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2f2f2f;
-  border-radius: 5px;
+  background: #3a342c;
+  border-radius: 99px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #494949;
+  background: #4f8cff;
 }

@@ -16,7 +16,7 @@ const AdminLayout = async ({
 
   const isLoggedIn = await checkSession();
 
-  return adminPanel  ;
+  return isLoggedIn ? adminPanel : loginPage;
 };
 
 export default AdminLayout;
