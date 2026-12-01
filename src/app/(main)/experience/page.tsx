@@ -20,8 +20,8 @@ export default function Experience() {
       <p className="text-[11px] uppercase tracking-[0.22em] text-copper">Experience</p>
       <ol className="mt-8">
         {experiences.map((role, index) => {
+          const end = role.to === "present" ? now : role.to;
           const open = role.to === "present";
-          const end = open ? now : role.to;
           const months = monthsBetween(role.from, end);
           const years = Math.floor(months / 12);
           const rest = months % 12;
